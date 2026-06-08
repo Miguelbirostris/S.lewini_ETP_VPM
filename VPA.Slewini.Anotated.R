@@ -96,7 +96,6 @@ amax <- mean(c(12.5,11,35,24.4,21.1))
 
 # NaturalMortality calculation Ms
 
-# Define the list of natural mortality estimates
 Frisk1 <- exp(0.42 * log(gs) - 0.83)                  # Frisk et al. (2001)
 Frisk2 <- 1 / (0.44 * amat + 1.87)                   # Frisk et al. (2001)
 Hisano1 <- 1.65 / amat                               # Hisano et al. (2011)
@@ -114,9 +113,6 @@ sd(c(Frisk1,Frisk2,Hisano1,Then1,Then2,Dureuil1,Dureuil2))
 # Time in each stage
 
 T_i <-c(1, 1,amat_m-2,amax-amat_m, 1, amat_f-2, 1, 1)
-
-#    1.00  1.00  4.45 14.35  1.00  7.80  1.00  1.00
-
 
 T_im<- T_i[c(1:4)]
 T_if<- T_i[c(1,5:8)]
@@ -249,11 +245,6 @@ fec_a[8] <- f * N_t[4] / (N_t[8] + N_t[4])
 ##BUILD Matrix A_m ----------------------------
 
 
-# Note: p_m/f entries are shifted one step to the right because Jags does not allow to remove the first entry of p (neonates) with p<- p[-1]
- 
- #try female only production of offspring
- 
- 
 A_t[1, 4] <- fec_a[4]  
 A_t[1, 8] <- fec_a[8]  *G_female[5]
 A_t[2, 1] <- p * G_male[1]
@@ -1053,9 +1044,6 @@ sd_Fs_Resting_Females  <- parameter_summary$SD[parameter_summary$Variable == "Fi
 Mean_Ms_Resting_Females <- parameter_summary$mean[parameter_summary$Variable == "Natural_Resting_Females"]
 Mean_Fs_Resting_Females <- parameter_summary$mean[parameter_summary$Variable == "Fishing_Resting_Females"]
 
-#Define initial population growth rate from prior models
-Linit<-mean(lambdas)
-
 # No fishing mortality ----------------------------------------------------
 
 
@@ -1216,11 +1204,6 @@ fec_a[8] <- f * N_t[4] / (N_t[8] + N_t[4])
 
 ##BUILD Matrix A_m ----------------------------
 
-
-# Note: p_m/f entries are shifted one step to the right because Jags does not allow to remove the first entry of p (neonates) with p<- p[-1]
- 
- #try female only production of offspring
- 
  
 A_t[1, 4] <- fec_a[4] 
 A_t[1, 8] <- fec_a[8] * G_female[5]
@@ -1695,11 +1678,6 @@ fec_a[8] <- f * N_t[4] / (N_t[8] + N_t[4])
 ##BUILD Matrix A_m ----------------------------
 
 
-# Note: p_m/f entries are shifted one step to the right because Jags does not allow to remove the first entry of p (neonates) with p<- p[-1]
- 
- #try female only production of offspring
- 
- 
 A_t[1, 4] <- fec_a[4]  
 A_t[1, 8] <- fec_a[8]  *G_female[5]
 A_t[2, 1] <- p * G_male[1]
@@ -2720,9 +2698,9 @@ print(pop_scenario)
 #   group_by(Iteration)|>
 #   summarise(Growth_Rate=first(lambda))
 
- nursery_protected_violin_df<-popb_proj_df|>
-   group_by(Iteration)|>
-   summarise(Growth_Rate=first(lambda))
+# nursery_protected_violin_df<-popb_proj_df|>
+#   group_by(Iteration)|>
+#   summarise(Growth_Rate=first(lambda))
 
 
  # nofishing_violin_df<-pop_proj_df|>
@@ -2743,7 +2721,7 @@ v_plot_full_Scenario <- #nofishing_violin_df|>
                         #juveniles_protected_violin_df|>
                         #juveniles_fishing_violin_df|>
                         #juveniles_extreme_violin_df|>
-                        nursery_protected_violin_df|>
+                        #nursery_protected_violin_df|>
                         
                       
   ggplot(aes(x = "", y = Growth_Rate)) +
@@ -3187,7 +3165,7 @@ Av_stage_elas<-elasticity_df_nonzero|>group_by(Stage,sex)%>%
 print(Av_stage_elas)
 sum(Av_stage_elas$elasticity)
 
-# 4. Elasticities by transition type Check 
+# Elasticities by transition type Check 
 elasticity_transition <- elasticity_df %>%
   filter(elasticity != 0) %>%
   mutate(cell = paste0("(", row, ",", col, ")"),
