@@ -2,6 +2,7 @@
 Code repo for ongoing publication. Gomez Garcia et al., 2026
 
 This repository holds details, references and code for an ongoing publication.
+Preprint available at https://ecoevorxiv.org/repository/view/12804/
 Feel free to contact me as the correspondence author here or at mdg1047@usnh.edu
 
 Putative title
